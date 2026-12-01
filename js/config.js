@@ -11,7 +11,7 @@
 window.CONFIG = {
   // Link Web App của Google Apps Script (xem README). Để trống = chế độ DEMO
   // (dữ liệu chỉ lưu trong trình duyệt đang mở, dùng để xem thử).
-  apiUrl: "",
+  apiUrl: "https://script.google.com/macros/s/AKfycbwXWUgWLWeC_pIWAHiXbsiZ_Rt6JR46EFaK_l-ImZ8VuAWmUtUTmWzmGK8Aq77gMneKbw/exec",
 
   // Link trang web sau khi deploy (dùng để tạo tin nhắn mời gửi khách)
   siteUrl: "https://nguyentanyen.github.io/ThuMoi_HCMUTE/",
