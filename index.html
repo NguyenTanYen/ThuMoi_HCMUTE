@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thiệp mời Lễ tốt nghiệp · HCM-UTE</title>
+  <meta name="description" content="Thiệp mời dự Lễ tốt nghiệp tại HCM-UTE" />
+  <meta name="theme-color" content="#1F4FE0" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+  <link rel="stylesheet" href="fonts/fonts.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ===================== ĐĂNG NHẬP ===================== -->
+<div id="screen-login" class="login-page hidden">
+  <div class="win login-win">
+    <div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="win-tab">login.js</span></div>
+    <div class="login-code"><div class="code" id="login-code"></div></div>
+    <form class="login-form" id="login-form" autocomplete="on">
+      <h1>Bạn được mời review 🎓</h1>
+      <p>Đăng nhập bằng tài khoản được gửi riêng cho bạn để mở thiệp.</p>
+      <div class="field">
+        <label for="u">username</label>
+        <input class="tin mono" id="u" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="vd: minhanh" required />
+      </div>
+      <div class="field">
+        <label for="p">password</label>
+        <div class="pw-wrap">
+          <input class="tin mono" id="p" name="password" type="password" autocomplete="current-password" required />
+          <button type="button" class="pw-toggle" id="pw-toggle">hiện</button>
+        </div>
+      </div>
+      <div class="err" id="login-out" role="alert"></div>
+      <button class="btn btn-primary btn-block" id="login-btn" type="submit">Mở thiệp mời</button>
+      <div class="login-foot" id="login-foot">Quên mật khẩu thì nhắn trực tiếp cho chủ thiệp nha.</div>
+      <div id="demo-hint" class="demo-hint hidden">Bản xem thử: <code>minhanh</code> / <code>123456</code> hoặc <code>anhlong</code> / <code>123456</code> · <a href="admin.html">mở trang admin</a></div>
+    </form>
+  </div>
+</div>
+
+<!-- ===================== THƯ MỞ ĐẦU ===================== -->
+<div id="screen-letter" class="center hidden">
+  <div class="letter">
+    <div class="win">
+      <div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="win-tab" id="letter-title">letter.md</span></div>
+      <div class="code" id="letter-code"></div>
+    </div>
+    <div class="letter-actions">
+      <button class="btn btn-ghost btn-sm" id="skip-btn">Bỏ qua</button>
+      <button class="btn btn-primary hidden" id="open-btn">Mở thiệp mời</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== THIỆP MỜI ===================== -->
+<div id="screen-invite" class="hidden">
+  <div class="ide">
+    <aside class="explorer" aria-label="Mục lục">
+      <div class="ex-head">explorer</div>
+      <div class="ex-repo">thiep-tot-nghiep</div>
+      <ul class="ex-list" id="ex-list"></ul>
+      <div class="ex-foot">
+        <div class="who"><span class="avatar" id="ex-avatar"></span><span id="ex-name"></span></div>
+        <button class="linkbtn" data-logout>đăng xuất</button>
+      </div>
+    </aside>
+
+    <div>
+      <nav class="tabs-top" id="tabs-top" aria-label="Mục lục"></nav>
+      <header class="pr" id="readme" data-file="pull-request.md" data-icon="md">
+        <div class="code-float" id="code-float" aria-hidden="true"></div>
+        <div class="pr-in">
+          <div class="pr-main">
+          <div class="pr-meta"><span class="pr-state"><i></i>Open</span><span class="mono" id="pr-num">#2028</span><span class="mono pr-branch" id="pr-branch"></span></div>
+          <h1 id="h-title"></h1>
+          <p class="lead" id="h-lead"></p>
+          <div class="reviewer" id="reviewer"></div>
+          <div class="hero-actions">
+            <a class="btn btn-yellow" href="#reply" id="cta-review">Review ngay</a>
+            <a class="btn btn-line" href="#campus">Xem đường đi</a>
+          </div>
+          </div>
+          <aside class="pr-card" id="pr-card" aria-label="Thông tin buổi lễ"></aside>
+        </div>
+        <div class="graph" id="graph" aria-label="Hành trình 4 năm đại học"></div>
+        <div class="pr-foot">
+          <span id="pr-count"></span>
+          <span id="pr-checks" class="mono"></span>
+        </div>
+      </header>
+      <main class="doc">
+
+        <section class="sec" id="invite" data-file="thiep-moi.json" data-icon="json">
+          <div class="sec-path">~/thiep-tot-nghiep/<b>thiep-moi.json</b></div>
+          <h2>Thiệp mời</h2>
+          <p class="sub" id="t-sub"></p>
+          <div class="card ticket">
+            <div>
+              <div class="ticket-intro" id="t-intro"></div>
+              <div class="diff-h" id="t-diffh"></div>
+              <div class="code diff" id="t-json"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sec" id="schedule" data-file="lich-trinh.log" data-icon="log">
+          <div class="sec-path">~/thiep-tot-nghiep/<b>lich-trinh.log</b></div>
+          <h2>Lịch trình hôm đó</h2>
+          <p class="sub" id="s-sub"></p>
+          <ol class="card log" id="timeline"></ol>
+          <div class="sec-actions"><a class="btn btn-ghost btn-sm" id="cal-btn" target="_blank" rel="noopener">Thêm vào Google Calendar</a></div>
+        </section>
+
+        <section class="sec" id="directions" data-file="duong-di.md" data-icon="md">
+          <div class="sec-path">~/thiep-tot-nghiep/<b>duong-di.md</b></div>
+          <h2>Đường đến trường</h2>
+          <p class="sub">Đi đường nào cũng tới, miễn đừng tới trễ nha.</p>
+          <div class="dir">
+            <div class="map-box" id="map-box">
+              <iframe class="map" id="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Bản đồ Google Maps đến trường"></iframe>
+              <div class="map-fallback hidden" id="map-fallback">
+                <svg class="mf-art" viewBox="0 -40 400 340" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                  <path class="mf-road" d="M -10 238 L 410 238" /><path class="mf-road" d="M 300 -10 L 372 120 L 372 200 L 352 310" />
+                  <path class="mf-road thin" d="M 60 -10 L 60 238" /><path class="mf-road thin" d="M 60 120 L 300 120" />
+                  <path class="mf-campus" d="M 70 226 L 82 130 L 170 126 L 176 40 L 255 28 L 360 122 L 360 200 L 344 226 Z" />
+                  <circle class="mf-ping" cx="214" cy="150" r="8" />
+                  <path class="mf-drop" d="M214 150 C 204 136, 200 128, 200 122 A 14 14 0 1 1 228 122 C 228 128, 224 136, 214 150 Z" /><circle cx="214" cy="122" r="5" fill="#fff" />
+                  <text class="mf-name" x="214" y="96" text-anchor="middle">HCM-UTE</text>
+                  <text class="mf-lbl" x="20" y="258">Võ Văn Ngân</text><text class="mf-lbl" x="378" y="160" transform="rotate(84 378 160)">Lê Văn Chí</text>
+                </svg>
+                <div class="mf-card">
+                  <b>HCM-UTE · 01 Võ Văn Ngân</b>
+                  <span>Phường Thủ Đức, TP. Hồ Chí Minh</span>
+                  <div class="actions"><a class="btn btn-primary btn-sm" id="mf-open" target="_blank" rel="noopener">Mở Google Maps</a><a class="btn btn-ghost btn-sm" id="mf-dir" target="_blank" rel="noopener">Chỉ đường</a></div>
+                </div>
+              </div>
+            </div>
+            <div class="card pad">
+              <div class="addr"><b id="d-venue"></b><div class="note" id="d-note"></div><div id="d-addr"></div></div>
+              <ul class="ways" id="d-ways"></ul>
+              <a class="btn btn-primary btn-sm" id="dir-btn" target="_blank" rel="noopener">Chỉ đường bằng Google Maps</a>
+            </div>
+          </div>
+          <ul class="notes" id="notes"></ul>
+        </section>
+
+        <section class="sec" id="campus" data-file="so-do-truong.3d" data-icon="d3">
+          <div class="sec-path">~/thiep-tot-nghiep/<b>so-do-truong.3d</b></div>
+          <h2>Sơ đồ trong trường</h2>
+          <p class="sub">Vẽ theo sơ đồ chính thức của trường. Kéo để xoay, cuộn hoặc chụm 2 ngón để phóng to. Chọn cách đi, rồi bấm vào từng bước bên dưới để bay tới đúng chỗ đó.</p>
+          <div class="card c3d-wrap">
+            <div class="c3d-bar">
+              <div class="seg" role="group" aria-label="Cách đi">
+                <button type="button" data-route="walk" aria-pressed="true">đi bộ / grab</button>
+                <button type="button" data-route="bike" aria-pressed="false">chạy xe máy</button>
+              </div>
+              <div class="c3d-tools">
+                <label class="c3d-chk"><input type="checkbox" id="c3d-names" checked /> tên toà nhà</label>
+                <button type="button" class="btn btn-ghost btn-sm" id="c3d-meet">Điểm hẹn</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="c3d-top">Nhìn từ trên</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="c3d-reset">Góc mặc định</button>
+              </div>
+            </div>
+            <div class="c3d" id="campus3d"></div>
+            <div class="c3d-legend"><span><i style="background:#0f7b5f"></i>đi bộ</span><span><i style="background:#1f4fe0"></i>chạy xe</span><span><i style="background:#ffcf4d"></i>nhà xe</span><span><i style="background:#d7263d"></i>hội trường lớn</span></div>
+            <ol class="route-steps" data-steps="walk" id="steps-walk"></ol>
+            <ol class="route-steps hidden" data-steps="bike" id="steps-bike"></ol>
+          </div>
+        </section>
+
+        <section class="sec hidden" id="photos" data-file="anh/" data-icon="dir">
+          <div class="sec-path">~/thiep-tot-nghiep/<b>anh/</b></div>
+          <h2>Ảnh</h2>
+          <p class="sub" id="ph-sub"></p>
+          <div id="ph-body"></div>
+        </section>
+
+        <section class="sec" id="reply" data-file="review.md" data-icon="form">
+          <div class="sec-path">~/thiep-tot-nghiep/<b>review.md</b></div>
+          <h2>Xác nhận & gửi lời chúc</h2>
+          <p class="sub">Đến được hay không cũng đều gửi lời chúc được nha.</p>
+
+          <div class="card" id="reply-form">
+            <div class="reply-step">
+              <div class="step-h"><span class="c">// 1.</span> <span id="q-title"></span></div>
+              <div class="choices" role="group" aria-label="Xác nhận tham dự">
+                <button type="button" class="choice" data-v="yes" aria-pressed="false"><span class="radio"></span><b>Sẽ đến nè</b><code>✓ approve</code></button>
+                <button type="button" class="choice" data-v="maybe" aria-pressed="false"><span class="radio"></span><b>Chưa chắc</b><code>💬 comment</code></button>
+                <button type="button" class="choice" data-v="no" aria-pressed="false"><span class="radio"></span><b>Không đến được</b><code>♥ gửi lời chúc thay</code></button>
+              </div>
+              <div class="choice-hint hidden" id="choice-hint"></div>
+              <div class="extra hidden" id="extra">
+                <div class="extra-row">
+                  <div><label class="lbl" for="rsvp-guests">đi cùng mấy người?</label>
+                    <select class="sel" id="rsvp-guests"><option value="0">chỉ mình tôi</option><option value="1">+1 người</option><option value="2">+2 người</option><option value="3">+3 người</option><option value="4">+4 người</option><option value="5">+5 người</option></select></div>
+                  <div><label class="lbl" for="rsvp-note">ghi chú (tuỳ chọn)</label>
+                    <input class="tin" id="rsvp-note" maxlength="300" placeholder="vd: tới khoảng 10h, đi xe máy" /></div>
+                </div>
+              </div>
+            </div>
+            <div class="reply-step">
+              <div class="step-h"><span class="c">// 2.</span> Gửi lời chúc <span class="c" id="wish-tag">(không bắt buộc)</span></div>
+              <div id="w-admin-note"></div>
+              <div id="w-reply"></div>
+              <div class="wish-wrap">
+                <div>
+                  <textarea class="ta" id="w-text" maxlength="800"></textarea>
+                  <div class="counter" id="w-count">0/800</div>
+                </div>
+                <div class="checks" aria-live="polite"><div class="h">// kiểm tra tự động</div><div id="checks"></div></div>
+              </div>
+              <div id="w-result"></div>
+            </div>
+            <div class="reply-foot">
+              <button class="btn btn-primary" id="send-btn">Gửi</button>
+              <span class="muted" id="send-hint"></span>
+              <button class="btn btn-ghost btn-sm hidden" id="del-wish-btn" style="margin-left:auto">Xoá lời chúc</button>
+            </div>
+          </div>
+
+          <div class="card hidden" id="reply-done">
+            <div class="thanks">
+              <div class="code" id="done-code"></div>
+              <h3 id="done-title"></h3>
+              <p id="done-text"></p>
+              <div class="summary" id="done-summary"></div>
+              <div id="done-reply"></div>
+              <button class="btn btn-ghost btn-sm" id="edit-btn">Sửa câu trả lời</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="sec" id="wall-sec" data-file="conversation" data-icon="log">
+          <div class="sec-path">~/thiep-tot-nghiep/<b>conversation</b></div>
+          <h2>Lời chúc từ mọi người</h2>
+          <p class="sub">Tất cả review của PR này. Thả tim lời chúc bạn thích nha.</p>
+          <div class="wall" id="wall"></div>
+        </section>
+
+        <footer class="foot"><span id="f-contact" class="foot-links"></span><span class="foot-acc"><button class="linkbtn" data-logout>đăng xuất</button></span></footer>
+      </main>
+    </div>
+  </div>
+  <div class="statusbar">
+    <div class="grp"><span>⎇ main</span><span id="sb-check">✓ 0 lỗi</span><span class="hide-m" id="sb-who"></span></div>
+    <div class="grp"><span id="sb-count"></span><span class="hide-m">UTF-8</span><span id="sb-demo" class="demo hidden">demo</span></div>
+  </div>
+</div>
+
+<div id="lightbox-root"></div>
+<div id="modal-root"></div>
+<div id="toast" class="toast" role="status"></div>
+
+<script type="importmap">{ "imports": { "three": "./js/vendor/three.module.min.js" } }</script>
+<script src="js/config.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/moderation.js"></script>
+<script src="js/core.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script type="module" src="js/campus3d.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Admin · Thiệp tốt nghiệp</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>" />
+  <link rel="stylesheet" href="fonts/fonts.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="a-login" class="login-page hidden">
+  <div class="win login-win" style="max-width:820px">
+    <div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="win-tab">admin.sh</span></div>
+    <div class="login-code"><div class="code" id="a-code"></div></div>
+    <form class="login-form" id="a-form">
+      <h1>Admin</h1>
+      <p>Khu vực quản lý thiệp, chỉ dành cho chủ thiệp.</p>
+      <div class="field">
+        <label for="ap">[sudo] password</label>
+        <input class="tin mono" id="ap" type="password" autocomplete="current-password" required />
+      </div>
+      <div class="err" id="a-out" role="alert"></div>
+      <button class="btn btn-primary btn-block" type="submit">Đăng nhập</button>
+      <div id="a-hint" class="demo-hint hidden">Bản xem thử: mật khẩu admin là <code>admin</code> · <a href="index.html">về trang thiệp</a></div>
+    </form>
+  </div>
+</div>
+
+<div id="a-app" class="hidden">
+  <div class="ide">
+    <aside class="explorer" aria-label="Menu admin">
+      <div class="ex-head">explorer</div>
+      <div class="ex-repo">admin</div>
+      <ul class="ex-list" id="a-nav"></ul>
+      <div class="ex-foot">
+        <a class="linkbtn" href="index.html">xem thiệp</a>
+        <button class="linkbtn" id="a-logout">đăng xuất</button>
+      </div>
+    </aside>
+    <div>
+      <nav class="tabs-top" id="a-tabs" aria-label="Menu admin"></nav>
+      <main class="a-main" id="view"></main>
+    </div>
+  </div>
+  <div class="statusbar">
+    <div class="grp"><span>⎇ main</span><span id="sb-left"></span></div>
+    <div class="grp"><span id="sb-right"></span><span id="sb-demo" class="demo hidden">demo</span></div>
+  </div>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast" class="toast" role="status"></div>
+
+<script src="js/config.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/moderation.js"></script>
+<script src="js/core.js"></script>
+<script src="js/api.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
