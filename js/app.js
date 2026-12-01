@@ -60,7 +60,7 @@
   if (C.contact.zalo || C.contact.phone) $("login-foot").innerHTML = "Quên mật khẩu thì nhắn " + esc(G.nickname) + (C.contact.zalo ? ' qua <a href="' + esc(C.contact.zalo) + '" target="_blank" rel="noopener">Zalo</a>' : " (" + esc(C.contact.phone) + ")") + " nha.";
   }
   function applyConfig(cfg) { API.mergeConfig(C, cfg || {}); }
-  if (API.isDemo) { $("demo-hint").classList.remove("hidden"); $("sb-demo").classList.remove("hidden"); }
+  if (API.isDemo) { $("sb-demo").classList.remove("hidden"); }
   $("pw-toggle").onclick = function () { var p = $("p"), s = p.type === "password"; p.type = s ? "text" : "password"; this.textContent = s ? "ẩn" : "hiện"; };
 
   $("login-form").addEventListener("submit", async function (e) {

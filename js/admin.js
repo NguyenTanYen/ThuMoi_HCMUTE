@@ -45,7 +45,7 @@
       L('<span class="s">[sudo] password for ' + esc(G().nickname.toLowerCase()) + ":</span>")
     ].join("");
   }
-  if (API.isDemo) { $("a-hint").classList.remove("hidden"); $("sb-demo").classList.remove("hidden"); }
+  if (API.isDemo) { $("sb-demo").classList.remove("hidden"); }
 
   $("a-form").addEventListener("submit", async function (e) {
     e.preventDefault();
