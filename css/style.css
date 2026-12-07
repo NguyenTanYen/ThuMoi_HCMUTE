@@ -773,3 +773,60 @@ body { background: #FAFBFD; }
 .vis-row .muted { margin-top: 4px; }
 .vis-time label { display: block; font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin: 14px 0 5px; }
 .vis-time .row2 { max-width: 460px; }
+
+/* ===================== FX: hiệu ứng động ===================== */
+.fx-canvas { position: fixed; inset: 0; z-index: 120; pointer-events: none; }
+body.fx-lock { overflow: hidden; }
+
+/* màn merge */
+.fx-merge { position: fixed; inset: 0; z-index: 110; display: grid; place-items: center; background: radial-gradient(1200px 700px at 50% 40%, #16245c 0%, var(--navy) 55%, #070d26 100%); color: #e8ecf8; overflow: hidden; animation: fxIn .35s ease-out both; }
+.fx-merge .fx-grid { position: absolute; inset: -40px; background-image: linear-gradient(rgba(217,184,106,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(217,184,106,.09) 1px, transparent 1px); background-size: 40px 40px; animation: fxGrid 6s linear infinite; mask-image: radial-gradient(closest-side, #000 40%, transparent); }
+.fx-term { position: relative; width: min(620px, 92vw); border-radius: 12px; background: rgba(8,14,40,.72); border: 1px solid rgba(217,184,106,.35); box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.04) inset; backdrop-filter: blur(6px); transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .5s; }
+.fx-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,.07); font-family: var(--mono); font-size: 12px; color: #8b95b8; }
+.fx-bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; } .fx-bar i:nth-child(2) { background: #febc2e; } .fx-bar i:nth-child(3) { background: #28c840; }
+.fx-bar span { margin-left: 8px; }
+.fx-lines { padding: 16px 18px 20px; min-height: 230px; font-family: var(--mono); font-size: 14px; line-height: 1.75; }
+.fx-l { white-space: pre-wrap; animation: fxLine .25s ease-out both; }
+.fx-l .p { color: var(--gold-2, #D9B86A); font-weight: 700; }
+.fx-l.dim, .fx-l .dim { color: #8b95b8; } .fx-l.small { font-size: 12.5px; }
+.fx-l .add { color: #4ade80; }
+.fx-l .ok { color: #4ade80; font-weight: 700; } .fx-l.ok-l b { color: var(--gold-2, #D9B86A); }
+.fx-l .cur { display: inline-block; width: 8px; height: 1.1em; vertical-align: -3px; background: var(--gold-2, #D9B86A); animation: blink 1s steps(1) infinite; margin-left: 1px; }
+.fx-l .pb { display: inline-block; width: min(260px, 44vw); height: 9px; border-radius: 9px; background: rgba(255,255,255,.08); vertical-align: middle; overflow: hidden; }
+.fx-l .pb b { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #B08A3E, #F3D58B, #B08A3E); background-size: 200% 100%; animation: fxShine 1.2s linear infinite; border-radius: 9px; transition: width .08s linear; }
+.fx-l .pc { color: var(--gold-2, #D9B86A); }
+.fx-big { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; opacity: 0; }
+.fx-badge { justify-self: center; font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: .02em; color: #0E1A45; background: linear-gradient(135deg, #F3D58B, #B08A3E); padding: 6px 14px; border-radius: 999px; box-shadow: 0 8px 30px rgba(217,184,106,.45); }
+.fx-name { margin-top: 18px; font-family: var(--mono); font-weight: 800; font-size: clamp(34px, 7vw, 76px); line-height: 1.05; letter-spacing: -.02em; background: linear-gradient(100deg, #fff 0%, #F3D58B 35%, #fff 55%, #D9B86A 80%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: fxShine 2.4s linear infinite; padding: 0 16px; }
+.fx-sub { margin-top: 10px; font-family: var(--mono); font-size: 14px; color: #a9b3d6; }
+.fx-merge.big .fx-term { transform: translateY(-30px) scale(.92); opacity: 0; }
+.fx-merge.big .fx-big { opacity: 1; transition: opacity .4s .15s; }
+.fx-merge.big .fx-badge { animation: fxPop .55s cubic-bezier(.2,1.4,.4,1) .15s both; }
+.fx-merge.big .fx-name { animation: fxRise .7s cubic-bezier(.2,.9,.2,1) .25s both, fxShine 2.4s linear 1s infinite; }
+.fx-merge.big .fx-sub { animation: fxRise .6s ease-out .45s both; }
+.fx-merge.out { animation: fxOut .85s cubic-bezier(.7,0,.2,1) forwards; }
+.fx-skip { position: absolute; right: 18px; bottom: 18px; z-index: 2; font-family: var(--mono); font-size: 12.5px; color: #a9b3d6; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+.fx-skip:hover, .fx-skip:focus-visible { color: #fff; border-color: var(--gold-2, #D9B86A); }
+@keyframes fxIn { from { opacity: 0; } }
+@keyframes fxOut { to { clip-path: inset(0 0 100% 0); } }
+@keyframes fxGrid { to { transform: translate(40px, 40px); } }
+@keyframes fxLine { from { opacity: 0; transform: translateX(-6px); } }
+@keyframes fxShine { to { background-position: -220% 0; } }
+@keyframes fxPop { from { opacity: 0; transform: scale(.4); } }
+@keyframes fxRise { from { opacity: 0; transform: translateY(24px); filter: blur(6px); } }
+.fx-merge { clip-path: inset(0 0 0 0); }
+
+/* ánh sáng theo chuột trên phần đầu */
+.fx-glow { position: absolute; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(440px circle at var(--mx, 50%) var(--my, 30%), rgba(217,184,106,.18), transparent 62%); opacity: 0; transition: opacity .35s; }
+.fx-spot:hover > .fx-glow { opacity: 1; }
+
+/* thẻ sự kiện nghiêng + vệt sáng */
+.fx-tilt { transition: transform .25s ease-out, box-shadow .25s; transform-style: preserve-3d; will-change: transform; }
+.fx-tilt:hover { box-shadow: 0 24px 60px rgba(14,26,69,.18); }
+.fx-tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%); background-size: 250% 100%; background-position: calc(100% - var(--gx, 0%)) 0; opacity: 0; transition: opacity .3s; z-index: 2; mix-blend-mode: soft-light; }
+.fx-tilt:hover::after { opacity: 1; }
+
+/* thanh tiến trình cuộn */
+.fx-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 50; pointer-events: none; transition: opacity .3s; }
+.fx-progress b { display: block; height: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--navy), #2F4BA8 40%, #D9B86A 80%, #F3D58B); box-shadow: 0 0 12px rgba(217,184,106,.6); }
+@media (prefers-reduced-motion: reduce) { .fx-merge, .fx-progress { display: none; } }
