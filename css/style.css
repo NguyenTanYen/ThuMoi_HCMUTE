@@ -884,3 +884,13 @@ body.fx-lock { overflow: hidden; }
   .doc .sec-path::before { content: ""; position: absolute; left: -37px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: #fff; border: 2px solid rgba(31,79,224,.45); box-sizing: content-box; transition: background .4s, border-color .4s, box-shadow .4s, transform .4s cubic-bezier(.2,1.6,.4,1); }
   .doc .sec.seen .sec-path::before { background: var(--gold); border-color: var(--navy); box-shadow: 0 0 0 5px rgba(176,138,62,.16); transform: scale(1.08); }
 }
+
+
+/* ===================== tiêu đề hero: Fraunces ===================== */
+:root { --display: "Fraunces", "Be Vietnam Pro", Georgia, serif; }
+.pr h1 { font-family: var(--display); font-weight: 650; letter-spacing: -.022em; line-height: 1.04; font-optical-sizing: auto; font-feature-settings: "ss01" 0, "kern" 1, "liga" 1; }
+.pr h1 .dec { display: inline; padding-bottom: .06em; }
+.pr h1 .sub-title { font-family: var(--mono); font-weight: 500; letter-spacing: 0; margin-top: 18px; }
+.fx-name { font-family: var(--display); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+@media (max-width: 600px) { .pr h1 { letter-spacing: -.018em; line-height: 1.06; } }
+.fx-name { padding: 0 16px .16em; }
