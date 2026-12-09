@@ -78,32 +78,30 @@
   });
 
   // ----------------------------- 2. thư mở đầu -----------------------------
-  var typingTimer;
+  // thư mở đầu: một file markdown, các dòng hiện dần (không gõ từng chữ)
   function startLetter() {
     show("screen-letter");
     $("letter-title").textContent = "gui-" + S.profile.username + ".md";
-    var lines = C.openingLetter.map(fill);
-    lines.push("", "— " + G.nickname);
-    var box = $("letter-code"), li = 0, ci = 0, cur = null;
-    box.innerHTML = "";
-    $("open-btn").classList.add("hidden"); $("skip-btn").classList.remove("hidden");
-    function done() {
-      clearTimeout(typingTimer);
-      box.innerHTML = lines.map(function (t) { return L(esc(t), true); }).join("");
-      $("skip-btn").classList.add("hidden"); $("open-btn").classList.remove("hidden"); $("open-btn").focus();
-    }
-    if (reduceMotion) return done();
-    var caret = document.createElement("span"); caret.className = "caret";
-    (function tick() {
-      if (li >= lines.length) return done();
-      if (!cur) { cur = document.createElement("span"); cur.className = "l wrap"; box.appendChild(cur); ci = 0; }
-      var t = lines[li];
-      if (ci < t.length) { cur.textContent = t.slice(0, ++ci); cur.appendChild(caret); typingTimer = setTimeout(tick, /[.,!?…]/.test(t[ci - 1]) ? 120 : 22); }
-      else { if (!t.length) cur.innerHTML = " "; li++; cur = null; typingTimer = setTimeout(tick, 200); }
-    })();
-    $("skip-btn").onclick = done;
+    var lines = C.openingLetter.map(fill), n = 0;
+    var html = lines.map(function (t, i) {
+      var body = esc(t);
+      if (i === 0 && t) body = '<span class="md-h">#</span> <span class="md-title">' + body + "</span>";
+      else if (t) body = body.replace(/\*\*(.+?)\*\*/g, '<b class="md-b">$1</b>');
+      return '<span class="l wrap rise" style="--d:' + (n++ * 60) + 'ms">' + (body || " ") + "</span>";
+    });
+    html.push('<span class="l rise" style="--d:' + (n++ * 60) + 'ms"> </span>');
+    html.push('<span class="l wrap rise sign" style="--d:' + (n++ * 60) + 'ms"><span class="md-q">&gt;</span> — ' + esc(G.nickname) + ' <span class="md-c">// ký tên</span></span>');
+    $("letter-code").innerHTML = html.join("");
+    $("letter-ln").textContent = "Ln " + n + ", Col 1";
+    $("skip-btn").classList.add("hidden"); $("open-btn").classList.remove("hidden");
+    setTimeout(function () { $("open-btn").focus({ preventScroll: true }); }, reduceMotion ? 0 : n * 60 + 300);
   }
-  $("open-btn").addEventListener("click", function () { Store.session.set("thiep_letter_seen", "1"); renderInvite(); });
+  $("open-btn").addEventListener("click", function () {
+    Store.session.set("thiep_letter_seen", "1");
+    var ms = (C.milestones && C.milestones[0] && C.milestones[0].date) || "", y0 = +((/\d{4}/.exec(ms) || [])[0] || 2023), y1 = new Date(E.startISO).getFullYear() || 2028;
+    var br = G.nickname.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d") + "/dai-hoc";
+    if (window.FX) FX.merge({ branch: br, nickname: G.nickname, from: y0, to: y1, years: Math.max(1, Math.round((new Date(E.startISO) - new Date(y0, 8, 1)) / 3.156e10)), done: renderInvite }); else renderInvite();
+  });
 
   // ----------------------------- 3. thiệp -----------------------------
   function renderInvite() {
@@ -121,6 +119,7 @@
     renderHeroOut();
     renderEventCard();
     drawGraph();
+    if (window.FX) { FX.spotlight($("readme")); FX.tilt($("pr-card")); FX.scrollProgress(); }
 
     // vé mời
     $("t-sub").textContent = fill("Thiệp riêng gửi {callname}.");
@@ -305,49 +304,17 @@
 
   // ----------------------------- hiệu ứng động (vibe code) -----------------------------
   var motionDone = false;
-  function decode(el, text, ms) {
-    var glyphs = "01{}[]<>/=+*#$%&;:_-~ABCDEFabcdef", chars = Array.from(text), t0 = performance.now();
-    if (reduceMotion) { el.textContent = text; return; }
-    (function frame(t) {
-      var k = Math.min(1, (t - t0) / ms), out = "";
-      chars.forEach(function (c, i) {
-        var reveal = (i + 1) / chars.length;
-        out += c === " " ? " " : (k >= reveal ? c : glyphs[(Math.random() * glyphs.length) | 0]);
-      });
-      el.textContent = out;
-      if (k < 1) requestAnimationFrame(frame); else el.textContent = text;
-    })(t0);
-  }
-  function typeInto(el, text, speed, done) {
-    if (reduceMotion) { el.innerHTML = text; if (done) done(); return; }
-    var plain = text.replace(/<[^>]+>/g, ""), i = 0, tagged = text;
-    el.textContent = "";
-    (function step() {
-      i++; el.textContent = plain.slice(0, i);
-      if (i < plain.length) setTimeout(step, speed); else { el.innerHTML = tagged; if (done) done(); }
-    })();
-  }
   function setupMotion() {
-    decode($("h-dec"), G.nickname + " tốt nghiệp rồi!", 1100);
+    $("h-dec").textContent = G.nickname + " tốt nghiệp rồi!";
     if (motionDone) return; motionDone = true;
-    // dòng code trôi mờ phía sau phần đầu
-    var toks = ["npm run graduate", "git merge " + $("pr-branch").textContent.split(" ")[0], "while (!graduated) study();", "// TODO: ra trường ✓", "const k" + String(G.classOf).replace(/\D/g, "") + " = true;", "import { future } from 'hcmute';", "✓ build passed", "return success;", "deploy --env=doi", "{ }"];
-    var cf = $("code-float");
-    cf.innerHTML = toks.map(function (t, i) {
-      var left = (i * 97) % 92 + 2, top = (i * 53) % 85 + 5, dur = 18 + (i * 7) % 14, del = -((i * 5) % dur);
-      return '<span style="left:' + left + "%;top:" + top + "%;animation-duration:" + dur + "s;animation-delay:" + del + 's">' + esc(t) + "</span>";
-    }).join("");
+    $("code-float").innerHTML = "";
     if (!("IntersectionObserver" in window) || reduceMotion) { document.querySelectorAll(".sec").forEach(function (s) { s.classList.add("seen"); }); return; }
-    // đường dẫn file tự gõ + nội dung chạy khi cuộn tới
-    document.querySelectorAll(".sec").forEach(function (sec) {
-      var p = sec.querySelector(".sec-path"); if (p && !p.dataset.full) { p.dataset.full = p.innerHTML; p.innerHTML = "&nbsp;"; }
-    });
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
         var sec = e.target; io.unobserve(sec);
         var p = sec.querySelector(".sec-path");
-        if (p) typeInto(p, p.dataset.full, 14, function () { p.insertAdjacentHTML("beforeend", ' <span class="ok-tick">✓</span>'); });
+        if (p && !p.querySelector(".ok-tick")) p.insertAdjacentHTML("beforeend", '<span class="ok-tick" aria-hidden="true">✓</span>');
         sec.classList.add("seen");
       });
     }, { threshold: 0.18 });
@@ -542,6 +509,7 @@
       $("w-result").innerHTML = "";
       showDone();
       $("reply").scrollIntoView({ block: "start" });
+      if (window.FX) setTimeout(function () { var big = S.choice === "yes"; FX.burstFrom($("done-title"), { count: big ? 110 : 45, speed: big ? 12 : 8 }); if (big) setTimeout(FX.cannons, 250); }, 450);
       loadWall();
     } catch (e) { handleErr(e); } finally { b.disabled = false; updateSendLabel(); }
   });
@@ -568,7 +536,7 @@
       document.querySelectorAll("[data-like]").forEach(function (b) {
         b.onclick = async function () {
           b.disabled = true;
-          try { var x = await API.call("likeWish", { token: S.token, id: b.dataset.like }); b.setAttribute("aria-pressed", String(x.liked)); b.querySelector("span").textContent = x.likes; }
+          try { var x = await API.call("likeWish", { token: S.token, id: b.dataset.like }); b.setAttribute("aria-pressed", String(x.liked)); b.querySelector("span").textContent = x.likes; if (x.liked && window.FX) FX.burstFrom(b, { count: 16, speed: 5, ring: true, up: 1 }); }
           catch (e) { handleErr(e); } finally { b.disabled = false; }
         };
       });

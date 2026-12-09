@@ -80,8 +80,8 @@
     function line(html, cls) { var d = document.createElement("div"); d.className = "fx-l " + (cls || ""); d.innerHTML = html; lines.appendChild(d); return d; }
     async function type(prefix, text) {
       var d = line('<span class="p">' + prefix + '</span> <span class="t"></span><span class="cur"></span>');
-      var t = d.querySelector(".t");
-      for (var i = 1; i <= text.length && !skip; i++) { t.textContent = text.slice(0, i); await wait(12 + Math.random() * 16); }
+      d.querySelector(".t").textContent = text;
+      await wait(260);
       d.querySelector(".cur").remove();
     }
     (async function run() {
@@ -91,11 +91,11 @@
       await type("$", "git merge " + o.branch + " --no-ff"); if (skip) return;
       var prog = line('<span class="dim">Merging</span> <span class="pb"><b></b></span> <span class="pc">0%</span>');
       var b = prog.querySelector(".pb b"), pc = prog.querySelector(".pc");
-      var steps = 40;
+      var steps = 30;
       for (var i = 1; i <= steps && !skip; i++) {
         var pct = Math.round((i / steps) * 100);
         b.style.width = pct + "%"; pc.textContent = pct + "%";
-        if (i % 8 === 0) line('<span class="add">+</span> ' + ["hoc-ky-" + (i / 8), "do-an.zip", "ky-niem/", "ban-be.json", "tuoi-tre.md"][(i / 8 - 1) % 5], "dim small");
+        if (i % 6 === 0) line('<span class="add">+</span> ' + ["hoc-ky-" + (i / 6), "do-an.zip", "ky-niem/", "ban-be.json", "tuoi-tre.md"][(i / 6 - 1) % 5], "dim small");
         await wait(20);
       }
       if (skip) return;
@@ -106,7 +106,7 @@
       ov.querySelector(".fx-sub").textContent = o.branch + " → main";
       ov.classList.add("big");
       await wait(380); cannons();
-      await wait(1400);
+      await wait(1300);
       finish();
     })();
   }
